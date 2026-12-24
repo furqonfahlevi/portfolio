@@ -11,8 +11,8 @@ const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '700'
 const title = 'Levi | Security solution architect and full-stack developer'; // in link previews, where there is room
 const description = 'I design how security systems connect, and I write the code.';
 
-// shortcut: without metadataBase the preview picture gets the address Vercel gives the site, set it when the site has its own domain
 export const metadata: Metadata = {
+  metadataBase: new URL('https://525mg.vercel.app'), // the picture in link previews is asked for here: change it together with the domain
   title: "Levi's Portfolio", // in the tab
   description,
   openGraph: { type: 'website', title, description },
