@@ -1,0 +1,58 @@
+/* the cursor: two soft shadows, then the two lines. The names of the works stand lower, so the line that holds a work has as much air above it as below */
+#k {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 99;
+  pointer-events: none;
+  visibility: hidden;
+}
+#k i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--paper);
+}
+#k i:nth-child(-n + 2) {
+  background: none;
+  box-shadow: 0 0 4px rgba(29, 29, 29, 0.55);
+}
+#k.ink i {
+  background: var(--ink);
+}
+#k.ink i:nth-child(-n + 2) {
+  background: none;
+  box-shadow: none;
+}
+html.lines #k {
+  visibility: visible;
+}
+html.lines,
+html.lines * {
+  cursor: none !important;
+}
+html.lines.blank * {
+  cursor: url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), none !important;
+}
+#k.rest {
+  animation: caret 1.06s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #k.rest {
+    animation: none;
+  }
+}
+html.lines :is(#ctl button, #email button, #lost a):hover {
+  text-decoration-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not(.flat) .hang span {
+    margin-top: 0;
+    padding-top: max(10px, calc(var(--s) * 0.0118));
+  }
+}

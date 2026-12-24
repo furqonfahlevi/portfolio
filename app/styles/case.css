@@ -1,0 +1,442 @@
+/* the story behind a designed work. The first screen of the scroller is empty, so the work stays in view until then. As it stands here it is a sheet that slides over the picture: that is how it looks without 3D. With 3D see further down, reading a designed work */
+#case {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100dvh;
+  z-index: 0;
+  display: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  outline: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #6b6b68 transparent;
+  --gap: calc(50% - var(--s) * 0.371);
+}
+#case::before {
+  content: '';
+  display: block;
+  height: 100%;
+}
+#case article {
+  position: relative;
+  min-height: 100%;
+  background: #1d1d1d;
+  font:
+    500 clamp(16px, calc(var(--s) * 0.0118), 21px)/1.55 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.more {
+  position: absolute;
+  right: var(--gap);
+  bottom: 100%;
+  height: 44px;
+  padding: 0 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    700 16px/44px Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.more:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 72px;
+  padding: 0 max(var(--gap), 128px) 0 var(--gap);
+  background: #1d1d1d;
+  border-bottom: 1px solid #3b3b3a;
+  text-align: right;
+  font:
+    500 14px/72px 'JetBrains Mono',
+    monospace;
+  letter-spacing: -0.02em;
+}
+.in {
+  padding: 34px var(--gap) 170px;
+}
+.in .state,
+.in h3 {
+  margin: 0;
+  font:
+    500 13px/1.6 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b4b3ae;
+}
+.in h3 {
+  margin-top: 38px;
+}
+.in p {
+  margin: 8px 0 0;
+  max-width: 36em;
+}
+.story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 5vw;
+}
+.tech {
+  grid-column: 1/-1;
+}
+.in .tech p {
+  max-width: none;
+}
+.in details {
+  margin-top: 44px;
+  border-top: 1px solid #6b6b68;
+}
+.in summary {
+  cursor: pointer;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    500 17px/1.2 'JetBrains Mono',
+    monospace;
+  letter-spacing: -0.02em;
+  list-style: none;
+}
+.in summary::-webkit-details-marker {
+  display: none;
+}
+.in summary::after {
+  content: '';
+  margin-right: 5px;
+  width: 12px;
+  height: 12px;
+  border: solid #e5e4e0;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+.in [open] > summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.in h4 {
+  margin: 28px 0 0;
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1.4;
+}
+.in :is(ol, dl) {
+  margin: 10px 0 0;
+  columns: 2;
+  column-gap: 5vw;
+}
+.in ol {
+  padding-left: 1.4em;
+}
+.in li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+.in dt {
+  break-after: avoid;
+}
+.in dd {
+  margin: 2px 0 14px;
+  break-inside: avoid;
+  color: #bdbcb7;
+}
+.scroll {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.in table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+.in :is(th, td) {
+  text-align: left;
+  font-weight: 500;
+  padding: 9px 16px 9px 0;
+  border-bottom: 1px solid #454544;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.in thead th {
+  color: #b4b3ae;
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .w.d {
+    right: 170px;
+  }
+  .more {
+    right: 16px;
+  }
+  .bar {
+    padding: 0 128px 0 16px;
+  }
+  .in {
+    padding-left: 124px;
+    padding-right: 16px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .more {
+    right: 6vw;
+    transition: opacity 0.2s;
+  }
+  /* the button has done its work once the text moves, and the name in the bar is only needed when the picture with its caption is gone */
+  .moved .more {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #case:not(.covered) .bar {
+    color: #0000;
+    border-color: #0000;
+  }
+  /* the text fades out before it runs under the menu */
+  #case article::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    display: block;
+    height: 84px;
+    background: linear-gradient(#1d1d1d00, #1d1d1d 55%);
+    pointer-events: none;
+  }
+  .bar {
+    height: 48px;
+    line-height: 1.3;
+    font-size: 12px;
+    padding: 0 108px 0 calc(6vw + 138px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .in table {
+    font-size: 14px;
+  }
+  .in :is(th, td) {
+    padding-right: 9px;
+  }
+  .in {
+    padding: 26px 6vw 86px 52px;
+  }
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .in :is(ol, dl) {
+    columns: auto;
+  }
+}
+
+/* reading a designed work: the drawing stays on the wall and the text becomes notes beside it, on a phone below it. A line ties each paragraph to its part */
+@property --read {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+#tie {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#tie path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    stroke-dashoffset 0s 0.12s;
+}
+#tie circle {
+  fill: var(--paper);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tied ~ #tie path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.32s cubic-bezier(0.4, 0, 0.2, 1) 0.08s;
+}
+.tied ~ #tie circle {
+  opacity: 1;
+  transition: opacity 0.12s 0.36s;
+}
+/* the start of the line belongs to the text: a short stroke at the paragraph (b) and an upright to the height of its part. That upright hangs at a fixed height on the screen and is cut off at the paragraph, once for a part above it and once for a part below it */
+#cord {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tied #cord {
+  opacity: 1;
+}
+#cord b {
+  position: absolute;
+  left: var(--x);
+  top: calc(var(--y) - 0.75px);
+  width: var(--w);
+  height: var(--h);
+}
+#cord s {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 1.5px;
+  background: var(--paper);
+}
+#cord i {
+  position: absolute;
+  left: calc(var(--x) - 0.75px);
+  top: 0;
+  width: 1.5px;
+  height: var(--y);
+  overflow: clip;
+}
+#cord i + i {
+  top: var(--y);
+  bottom: 0;
+  height: auto;
+  display: flex;
+  align-items: flex-end;
+}
+#cord u {
+  position: sticky;
+  top: calc(var(--z) - 0.75px);
+  display: block;
+  width: 100%;
+  height: 0;
+}
+#cord i + i u {
+  top: auto;
+  bottom: calc(var(--u) - 0.75px);
+}
+#cord u::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 300vh;
+  background: var(--paper);
+}
+#cord i + i u::before {
+  top: auto;
+  bottom: 0;
+}
+body:not(.flat) #case {
+  background: linear-gradient(90deg, rgb(29 29 29 / 0) 57%, rgb(29 29 29 / calc(var(--read) * 2)) 60%);
+  scroll-snap-type: y mandatory; /* one looks at the work or reads: the scroll does not rest halfway */
+}
+body:not(.flat) #case::before,
+body:not(.flat) #case article {
+  scroll-snap-align: start;
+}
+/* the words come when their ground is dark and the drawing has stepped aside */
+body:not(.flat) :is(article .in, .bar) {
+  opacity: calc(var(--read) * 2.5 - 1.4);
+}
+body:not(.flat) #case article {
+  background: none;
+}
+body:not(.flat) .more {
+  right: 7vw;
+  transition: opacity 0.2s;
+}
+body:not(.flat) .moved .more {
+  opacity: 0;
+  pointer-events: none;
+}
+body:not(.flat) .bar {
+  padding: 0 128px 0 62%;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+body:not(.flat) .reading .bar {
+  background: linear-gradient(90deg, #1d1d1d00 60%, #1d1d1d 60%);
+}
+/* the text fades out below the bar and is not cut off there */
+body:not(.flat) .reading .bar::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto 61.5%;
+  height: 22px;
+  background: linear-gradient(#1d1d1d, #1d1d1d00);
+  pointer-events: none;
+}
+body:not(.flat) .in {
+  padding: 34px 7vw 56svh 62%;
+}
+body:not(.flat) .story {
+  grid-template-columns: minmax(0, 1fr);
+}
+body:not(.flat) .in :is(ol, dl) {
+  columns: auto;
+}
+body:not(.flat) .in :is([data-see], [data-see] + dd) {
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+body:not(.flat) .in :is(.on, .on + dd) {
+  opacity: 1;
+}
+@media (max-aspect-ratio: 1/1) {
+  body:not(.flat) #case {
+    background: linear-gradient(rgb(29 29 29 / 0) 36svh, rgb(29 29 29 / calc(var(--read) * 2)) 38svh);
+    scroll-padding-top: 36.5svh;
+    -webkit-mask-image: linear-gradient(#0000 36svh, #000 38svh);
+    mask-image: linear-gradient(#0000 36svh, #000 38svh);
+  }
+  /* a margin for the line, so that it never runs through a word of the drawing */
+  body:not(.flat) #tie {
+    background: linear-gradient(90deg, rgb(29 29 29 / var(--read)) 34px, rgb(29 29 29 / 0) 62px) no-repeat 0 0/100%
+      38svh;
+  }
+  #cord s {
+    top: var(--z);
+  }
+  /* the drawing passes behind the buttons at the top */
+  body:not(.flat) #ctl::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 70px;
+    background: linear-gradient(#1d1d1d 45%, #1d1d1d00);
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  body:not(.flat) .moved ~ #ctl::before {
+    opacity: 1;
+  }
+  body:not(.flat) .more {
+    right: 6vw;
+  }
+  body:not(.flat) .bar {
+    display: none;
+  }
+  body:not(.flat) .in {
+    padding: 34px 6vw 42svh 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tie *,
+  .tied ~ #tie * {
+    transition: none;
+  }
+}

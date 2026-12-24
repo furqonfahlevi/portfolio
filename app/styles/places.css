@@ -1,0 +1,343 @@
+.lay {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100svh;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+.lay button,
+.lay a {
+  pointer-events: auto;
+}
+.lay h2 {
+  position: absolute;
+  margin: 0;
+  left: 4vw;
+  top: 6svh;
+  font:
+    700 clamp(22px, 2.3vw, 44px)/1.15 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+#about h2 {
+  left: max(4vw, 52px);
+  top: 20svh;
+  width: min(43vw, 17em);
+}
+#bio {
+  position: absolute;
+  left: max(4vw, 52px);
+  top: 41svh;
+  width: 42vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.4svh 3vw;
+}
+#bio p {
+  margin: 0;
+  font-size: clamp(14px, 1.12vw, 22px);
+  line-height: 1.45;
+}
+#bio .b {
+  letter-spacing: -0.02em;
+}
+#bio .e {
+  grid-column: 1/-1;
+}
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) {
+  #about h2,
+  #bio {
+    left: max(4vw, 52px);
+  }
+  #about h2 {
+    top: 9svh;
+  }
+  #bio {
+    top: 32svh;
+    width: 55vw;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 2.4vw;
+  }
+  #bio .e {
+    grid-column: auto;
+  }
+  #bio p {
+    font-size: clamp(11px, 1.12vw, 16px);
+  }
+  #bio small {
+    font-size: 9px;
+  }
+}
+#ctl {
+  position: absolute;
+  left: 4vw;
+  top: 14px;
+  display: flex;
+  gap: 18px;
+  font:
+    500 14px/1 'JetBrains Mono',
+    monospace;
+}
+#ctl button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+.hang {
+  position: absolute;
+  left: 0;
+  top: 0;
+  container-type: inline-size;
+}
+.hang span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.5em;
+  font:
+    700 clamp(11px, 5.1cqw, 19px)/1.2 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.side.d .hang span {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+.side:not(.d) .hang span {
+  color: #1d1d1d;
+}
+h1 {
+  position: absolute;
+  margin: 0;
+  font-size: 1px;
+}
+h1,
+#works h2 {
+  clip-path: inset(50%);
+}
+.side h3 {
+  position: absolute;
+  left: 0;
+  top: -1.02em;
+  margin: 0;
+  font:
+    700 clamp(27px, 4.3vw, 84px)/1.28 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.side.d h3 {
+  font:
+    500 clamp(25px, 3.9vw, 76px)/1.28 'JetBrains Mono',
+    monospace;
+  letter-spacing: -0.07em;
+}
+html:not(.lines) .hang:hover {
+  outline: 1.5px solid #e5e4e0;
+  outline-offset: 5px;
+}
+.side:not(.d) .hang {
+  outline-color: #1d1d1d;
+}
+#ctl {
+  transition: color 0.4s;
+}
+#contact h2 {
+  width: min(80vw, 15em);
+}
+.way {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  color: #1d1d1d;
+}
+.way svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  transition: fill 0.3s;
+}
+.way:focus-visible svg {
+  fill: currentColor;
+}
+.way .in {
+  transition: stroke 0.3s;
+}
+.way:focus-visible .in {
+  stroke: #a9a8a4;
+}
+/* a finger does not hover: on a phone the icon would stay filled after the tap */
+@media (hover: hover) {
+  .way:hover svg {
+    fill: currentColor;
+  }
+  .way:hover .in {
+    stroke: #a9a8a4;
+  }
+}
+#reel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#reel div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: #141414;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+#reel .on {
+  opacity: 1;
+  transition: opacity 0.45s;
+}
+#reel .plan {
+  background: none;
+  transition: none;
+}
+#reel video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.flat .hang {
+  position: static;
+  display: block;
+  padding: 12px 0;
+  container-type: normal;
+}
+.flat #ctl {
+  padding: 0 12px;
+  margin-left: -12px;
+  background: #1d1d1d;
+}
+.flat .hang span {
+  position: static;
+  font-size: 18px;
+}
+.flat #hang {
+  position: absolute;
+  left: 4vw;
+  top: 14svh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4svh 9vw;
+}
+.flat .side h3 {
+  position: static;
+}
+.flat .side:not(.d) .hang span {
+  color: inherit;
+}
+.list .flat .still {
+  opacity: 0;
+}
+.flat .way {
+  position: static;
+  width: 90px;
+  height: 90px;
+  color: #e5e4e0;
+}
+.flat #ways {
+  position: absolute;
+  left: 4vw;
+  top: 45svh;
+  display: flex;
+  gap: 40px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .hang span {
+    font-size: clamp(10px, 6.4cqw, 19px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* the longest name does not fit on the smallest phones */
+  }
+  .side.d .hang span {
+    letter-spacing: -0.06em;
+  }
+  #about h2,
+  #contact h2 {
+    top: 11svh;
+    left: 6vw;
+    width: 80vw;
+  }
+  #about h2 {
+    width: max(80vw, 272px); /* three lines, also on the narrowest phone */
+  }
+  .lay h2 {
+    left: 6vw;
+  }
+  #bio {
+    left: 6vw;
+    top: 23svh;
+    width: 88vw;
+    gap: 2svh 5vw;
+  }
+  #bio p {
+    font-size: 13px;
+  }
+  #bio small {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  #ctl {
+    left: 6vw;
+    top: 0;
+  }
+  .t#arch,
+  #lead {
+    left: 6vw;
+    top: 9%;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  #about h2 {
+    top: 5svh;
+  }
+  #bio {
+    top: max(20svh, 108px);
+  }
+  #bio p {
+    font-size: 12px;
+    line-height: 1.38;
+  }
+}
+#hour {
+  display: block;
+  margin: 14px 0 0;
+  text-transform: none;
+  font:
+    500 clamp(13px, 1vw, 18px)/1.4 'JetBrains Mono',
+    monospace;
+  letter-spacing: -0.02em;
+  color: #b4b3ae;
+}
+.night .way {
+  color: #e5e4e0;
+}
+.night .way:focus-visible .in {
+  stroke: #1d1d1d;
+}
+@media (hover: hover) {
+  .night .way:hover .in {
+    stroke: #1d1d1d;
+  }
+}

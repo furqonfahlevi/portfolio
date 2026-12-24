@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #1d1d1d;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  color: #e5e4e0;
+}
+/* On a phone the bar of the browser comes and goes while you scroll. Words and framing keep to the small screen (svh), the picture runs on below to the large one (lvh), and only the menu follows what is visible now (dvh). So nothing moves or is measured again when the bar changes. */
+main {
+  height: 2424vh;
+  overflow: clip;
+}
+.flat main {
+  height: 2130vh;
+}
+:root {
+  --s: min(100vw, 160svh);
+}
+.stage {
+  background: #1d1d1d;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+canvas,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.stage > :is(canvas, .still),
+#was canvas {
+  height: 100lvh;
+}
+.t {
+  position: absolute;
+  margin: 0;
+  font-size: clamp(17px, calc(var(--s) * 0.0205), 40px);
+  line-height: 1.22;
+}
+.d {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.b {
+  font-family: Geist, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-size: clamp(19px, calc(var(--s) * 0.0235), 46px);
+}
+small {
+  display: block;
+  font:
+    500 clamp(10px, 0.82vw, 14px)/1 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.1em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+:focus-visible {
+  outline: 2px solid #e5e4e0;
+  outline-offset: 4px;
+}
+h2:focus {
+  outline: 0;
+}

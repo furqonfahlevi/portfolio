@@ -1,0 +1,10 @@
+/* Later files win over earlier ones, so the order counts. */
+@import './styles/base.css';
+@import './styles/home.css';
+@import './styles/lost.css';
+@import './styles/places.css';
+@import './styles/opening.css';
+@import './styles/case.css';
+@import './styles/menu.css';
+@import './styles/sound.css';
+@import './styles/cursor.css';

@@ -1,0 +1,89 @@
+/* an address that does not exist: an empty frame, with a caption on the floor as every work has. The floor begins at the top of .cap */
+#lost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.lost #lost {
+  visibility: visible;
+}
+#lost canvas {
+  opacity: 1;
+  transition: none;
+  touch-action: none;
+}
+#lost b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font:
+    500 clamp(10px, 0.82vw, 14px)/1 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#lost b + b {
+  color: #1d1d1d;
+}
+#lost .cap {
+  position: absolute;
+  left: 13vw;
+  right: 13vw;
+  top: 81%;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4vw;
+  pointer-events: none;
+}
+#lost p {
+  margin: 0;
+  font:
+    700 clamp(26px, 2.9vw, 56px)/1.08 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+#lost small {
+  margin-bottom: 1.3em;
+}
+#lost a {
+  padding: 12px 0;
+  font:
+    700 clamp(16px, 1.35vw, 24px)/1.22 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  pointer-events: auto;
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  #lost .cap {
+    left: max(13vw, 124px); /* clear of the menu */
+  }
+  #lost p {
+    font-size: 20px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  /* beside the corner of the menu, not under it */
+  #lost .cap {
+    left: max(6vw, 52px);
+    right: 6vw;
+    top: 66%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1.2svh;
+    padding-top: 4svh;
+  }
+  #lost p {
+    max-width: 11.5em;
+  }
+}

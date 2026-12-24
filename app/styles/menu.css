@@ -1,0 +1,321 @@
+/* ---------- the menu: an L in the one corner an L fits. The page steps aside to the top right; the paper it uncovers is the same L */
+:root {
+  --k: 0.8;
+  --t: 36px;
+  --stem: 124px;
+  --foot: 100px;
+  --paper: #e5e4e0;
+  --ink: #1d1d1d;
+  --ease: cubic-bezier(0.55, 0, 0.1, 1);
+  --left: calc((1 - var(--k)) * 100vw);
+  --low: calc((1 - var(--k)) * 100dvh);
+  --row: max(4.9vw, 46px);
+}
+html.intro {
+  --t: 0px;
+  --stem: 0px;
+  --foot: 0px;
+}
+#sheet {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+}
+.stage,
+body > .lay,
+#was {
+  transform-origin: 100% 0;
+  transition: transform 0.68s var(--ease);
+}
+[data-s='menu'] :is(.stage, #was),
+[data-s='menu'] > .lay {
+  transform: scale(var(--k));
+  transition: transform 0.76s var(--ease) 0.04s;
+}
+#ell {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: none;
+  transition: clip-path 0.46s var(--ease);
+  clip-path: polygon(
+    0 calc(100% - var(--stem)),
+    var(--t) calc(100% - var(--stem)),
+    var(--t) calc(100% - var(--t)),
+    var(--foot) calc(100% - var(--t)),
+    var(--foot) 100%,
+    0 100%
+  );
+}
+#nib {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 112px;
+  height: calc(var(--stem) + 12px);
+  clip-path: polygon(0 0, 48px 0, 48px calc(100% - 48px), 100% calc(100% - 48px), 100% 100%, 0 100%);
+  outline: 0;
+}
+body[data-s='closed']:has(#nib:is(:hover, :focus-visible)) {
+  --stem: 220px;
+  --foot: 172px;
+}
+body[data-s='closed']:has(#nib:is(:hover, :focus-visible)) #ell {
+  transition: clip-path 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-s='menu'] #ell {
+  clip-path: polygon(0 0, var(--t) 0, var(--t) calc(100% - var(--t)), 100% calc(100% - var(--t)), 100% 100%, 0 100%);
+  transition: clip-path 0.44s cubic-bezier(0.3, 0, 0.1, 1);
+}
+#ell b {
+  position: absolute;
+  left: 46px;
+  bottom: 0;
+  font:
+    700 16px/36px Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+/* at an address that does not exist no name of the menu fits, so the stem says 404 */
+.lost #ell::before {
+  content: '404';
+  position: absolute;
+  left: 18px;
+  bottom: 38.5px;
+  font:
+    700 15px/15px Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+  transform-origin: 0 50%;
+  transform: rotate(-90deg);
+  transition: opacity 0.12s;
+}
+.lost [data-s='menu'] #ell::before {
+  opacity: 0;
+}
+.lost :is(#tab, #pen, #pct) {
+  visibility: hidden;
+}
+#nib:focus-visible ~ #ell b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+/* the name in the stem and the name in the list are one and the same: closed, all four names wait in the corner and only the place you are in shows */
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  color: var(--ink);
+}
+#menu a {
+  position: absolute;
+  left: 0;
+  top: calc(2.6vw + var(--i) * var(--row));
+  padding-left: 2.8vw;
+  width: var(--left);
+  font:
+    700 4.3vw/var(--row) Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  color: #6d6d69;
+  outline: 0;
+  --x: calc(18px - 2.8vw);
+  --y: calc(100dvh - 46px - 2.6vw - (var(--i) + 0.5) * var(--row));
+  transform-origin: 2.8vw 50%;
+  transform: translate(var(--x), var(--y)) rotate(-90deg) scale(var(--fk, 0.25));
+  opacity: 0;
+  transition:
+    transform 0.56s var(--ease),
+    opacity 0.12s,
+    color 0.2s;
+}
+#menu a.on {
+  color: var(--ink);
+  opacity: 1;
+}
+html:is(.draw, .intro) #menu a {
+  opacity: 0;
+}
+[data-s='menu'] #menu a {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    transform 0.66s var(--ease) calc(0.1s + var(--d) * 0.035s),
+    opacity 0.24s linear calc(0.2s + var(--d) * 0.05s),
+    color 0.2s;
+}
+#menu a:focus-visible span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+/* the foot says one thing: a caption to the picture above it. Captions sit in the order of the list, so they move the way the picture moves */
+#menu p {
+  position: absolute;
+  left: var(--left);
+  top: calc(100dvh - var(--low) + 2vw);
+  width: calc(100vw - var(--left) - 4vw);
+  margin: 0;
+  font:
+    700 clamp(17px, 2.1vw, 44px)/1.2 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(calc(var(--o) * 0.7em));
+  transition:
+    opacity 0.12s,
+    transform 0.5s var(--ease);
+}
+#menu p em {
+  font:
+    500 0.94em/1 'JetBrains Mono',
+    monospace;
+  letter-spacing: -0.05em;
+}
+.set #menu p.on {
+  opacity: 1;
+  transition:
+    opacity 0.3s 0.14s,
+    transform 0.5s var(--ease);
+}
+/* the stem reaches into the picture beside the name it shows */
+#tab {
+  position: absolute;
+  left: calc(var(--left) - 1px);
+  top: 2.6vw;
+  height: var(--row);
+  width: 1.9vw;
+  background: var(--paper);
+  translate: 0 calc(var(--at) * var(--row));
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition:
+    transform 0.12s,
+    translate 0.5s var(--ease);
+}
+.set #tab {
+  transform: none;
+  transition:
+    transform 0.34s var(--ease),
+    translate 0.5s var(--ease);
+}
+#enter {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: calc(100vw - var(--left));
+  height: calc(100dvh - var(--low));
+  z-index: 3;
+  display: none;
+}
+[data-s='menu'] #enter {
+  display: block;
+}
+/* the place being left, words included, as one sheet */
+#was {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+#was.on {
+  visibility: visible;
+}
+#was > div {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  will-change: translate;
+  background: #1d1d1d;
+  box-shadow: 0 0 70px #000a;
+}
+.cutting :is(.stage > .t, .stage > #hint, .stage > #lost),
+.cutting body > .lay,
+.cutting body > .lay * {
+  visibility: hidden !important;
+}
+html.menu {
+  overflow: hidden;
+}
+@media (orientation: portrait) {
+  :root {
+    --left: 44px;
+    --low: 348px;
+    --k: calc(1 - 44/390);
+  }
+  [data-s='menu'] :is(.stage, #was),
+  [data-s='menu'] > .lay {
+    transform: translateY(var(--shift)) scale(var(--k));
+  }
+  :root {
+    --shift: calc(100dvh - var(--low) - 100svh * var(--k));
+  }
+  :is([data-at='works'], [data-at='contact'], [data-at='about']) {
+    --shift: 0px;
+  }
+  .stage > .t,
+  .stage > #hint {
+    transition: opacity 0.15s;
+  }
+  [data-s='menu'] :is(.stage > .t, .stage > #hint) {
+    opacity: 0 !important;
+  }
+  #menu::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--low);
+    background: var(--paper);
+    transform: translateY(100%);
+    transition: transform 0.56s var(--ease);
+  }
+  [data-s='menu'] #menu::before {
+    transform: none;
+    transition: transform 0.7s var(--ease);
+  }
+  #menu a {
+    left: 44px;
+    top: calc(100dvh - var(--low) + 14px + var(--i) * 56px);
+    width: auto;
+    padding: 0;
+    font-size: 50px;
+    line-height: 56px;
+    --x: -26px;
+    --y: calc(var(--low) - 60px - (var(--i) + 0.5) * 56px);
+    transform-origin: 0 50%;
+  }
+  #menu p {
+    left: 46px;
+    top: calc(100dvh - var(--low) + 246px);
+    width: calc(100vw - 66px);
+  }
+  #tab {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  body > .lay,
+  #was,
+  #ell,
+  #menu,
+  #menu *,
+  #menu::before,
+  #ctl {
+    transition: none !important;
+  }
+}

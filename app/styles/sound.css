@@ -1,0 +1,138 @@
+/* the music: a line and a word, written on the wall like the measure of the shadow. The line is the cord of the headphones: broken without music, in one piece with music, and then it moves with it */
+#bgm {
+  position: fixed;
+  right: 20px;
+  top: 8px;
+  z-index: 3;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+  font:
+    500 12px/36px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px rgba(29, 29, 29, 0.6);
+  transition: opacity 0.4s;
+}
+#bgm::after {
+  content: '';
+  position: absolute;
+  inset: -8px -20px -4px -10px;
+}
+#bgm svg {
+  width: 40px;
+  height: 12px;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(29, 29, 29, 0.55));
+}
+#bgm path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+html:is(.intro, .draw) #bgm {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (max-aspect-ratio: 1/1) {
+  #bgm {
+    right: 16px;
+    gap: 6px;
+  }
+  #bgm svg {
+    width: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bgm {
+    transition: none;
+  }
+}
+
+/* the line of the loading screen goes on: headphones, and their cord down to the button */
+#phones path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill: #1d1d1d;
+  fill-opacity: 0;
+}
+#phones path:nth-child(n + 4) {
+  fill: none;
+}
+#phones {
+  transition:
+    transform 0.3s ease-in,
+    opacity 0.3s;
+}
+#phones.off {
+  transform: translateY(-50px);
+  opacity: 0;
+}
+#phones.on path {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+  transition:
+    stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    fill-opacity 0.2s 0.2s;
+}
+#phones.on path:nth-child(2) {
+  transition-delay: 0.3s, 0.3s;
+}
+#phones.on path:nth-child(3) {
+  transition-delay: 0.45s;
+}
+#phones.on path:nth-child(4) {
+  transition-delay: 0.6s;
+  transition-duration: 0.25s;
+}
+#phones.on path:nth-child(5) {
+  transition-delay: 0.8s;
+  transition-duration: 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #phones,
+  #phones.on path {
+    transition: none;
+  }
+}
+#ask {
+  position: fixed;
+  left: 50%;
+  top: 66%;
+  z-index: 7;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font:
+    700 16px/1 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+#ask[hidden] {
+  display: none;
+}
+#ask button {
+  height: 44px;
+  padding: 0 18px;
+}
+#loud {
+  background: var(--paper);
+  color: var(--ink);
+}
+html:not(.lines) #ask button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+@media (max-aspect-ratio: 1/1) {
+  #ask {
+    top: 36%;
+  }
+}
