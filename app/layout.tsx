@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 // next/font wants every font in a constant, also when nothing reads it.
@@ -23,7 +24,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="draw">
-      <body data-s="closed">{children}</body>
+      <body data-s="closed">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
