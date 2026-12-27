@@ -5,10 +5,10 @@ const dev = process.env.NODE_ENV === 'development';
 // shortcut: 'unsafe-inline' for scripts, because Next.js writes small scripts into its pages. Use nonces when the site takes input from visitors
 const policy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
-  `connect-src 'self'${dev ? ' ws:' : ''}`,
+  `connect-src 'self'${dev ? ' ws:' : ''} https://va.vercel-scripts.com https://vitals.vercel-insights.com`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
